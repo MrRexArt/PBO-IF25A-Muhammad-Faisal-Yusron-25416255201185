@@ -1,21 +1,20 @@
 <?php
+use Pbo\Marketplace\produk;
 
-require('./kiki.php');
+require('./PropertyConstant.php');
 
-use Pbo\Marketplace\Produk;
+$produk = new produk();
+$produk->setKode('P0001')
+       ->setNama('LAPTOP')
+       ->setHarga('1000000')
+       ->setStock(5);
 
-$produk = new Produk();
-
-$produk->setkode('P0001')
-       ->setnama('Laptop')
-       ->setharga('10000000')
-       ->setstok(5);
-
-echo "Produk: " . $produk->getNama() . "<br>";
-echo "Harga: " . $produk->getHarga() . "<br>";
-echo "Stok: " . $produk->getStok() . "<br>";
-echo "Pajak: " . $produk->pajak() . "%" . "<br>";
+echo "Produk: ". $produk->getNama() . "<br>";
+echo "Produk: ". $produk->getHarga() . "<br>";
+echo "Produk: ". $produk->getStock() . "<br>";
+echo "Produk: ". $produk->pajak() . "%";
 echo "<br>";
-echo "Total harga setelah pajak: Rp." . $produk->total();
+echo "<br>";
+echo "Total harga setelah pajak Rp." . $produk->total();
 
 ?>

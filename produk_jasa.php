@@ -1,23 +1,27 @@
 <?php
-
-require('./Jasa.php');
-
 use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\qris;
+use Pbo\Marketplace\virtualaccount;
 
+require('./jasa.php');
+require_once('./virtualaccount.php');
+require_once('./qris.php');
 $produk = new Jasa();
+$produk->setKode('P0001')
+       ->setNama('LAPTOP')
+       ->setHarga('1000000')
+       ->setStock(5);
 
-$produk->setkode('P0001')
-       ->setnama('Laptop')
-       ->setharga('10000000')
-       ->setstok(5);
-
-echo "Produk: " . $produk->getNama() . "<br>";
-echo "Harga: " . $produk->getHarga() . "<br>";
-echo "Stok: " . $produk->getStok() . "<br>";
-echo "Pajak: " . $produk->pajak() . "%" . "<br>";
+echo "Produk: ". $produk->getNama() . "<br>";
+echo "Produk: ". $produk->getHarga() . "<br>";
+echo "Produk: ". $produk->getStock() . "<br>";
+echo "Produk: ". $produk->pajak() . "%";
 echo "<br>";
-echo "Total harga setelah pajak: Rp." . $produk->total();
 echo "<br>";
-echo "metode pembayaran: " . $produk->payment('qris');
+echo "Total harga setelah pajak Rp." . $produk->total();
 
+echo "<br>";
+echo "metode pembayaran: ". $produk->payment(new VirtualAccount());
+echo "<br>";
+echo "metode pembayaran: ". $produk->payment(new Qris());
 ?>
