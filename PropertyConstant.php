@@ -1,9 +1,8 @@
 <?php
-
 namespace Pbo\Marketplace;
 
-class produk {
-
+trait produk{
+    
     private string $kode;
     private string $nama;
     private int $harga;
@@ -11,63 +10,61 @@ class produk {
 
     public const PAJAK = 0.11;
 
-    public function __construct(){
-   
+    public function __construct() {
+    
     }
-
     //setter
-    public function setKode($kode) {
+    public function setkode($kode) {
         $this->kode = $kode;
         return $this;
     }
 
-    public function setNama($nama) {
+        public function setnama($nama) {
         $this->nama = $nama;
         return $this;
     }
 
-    public function setHarga($harga) {
-        if($harga <= 0){
-            echo "harga tidak boleh 0";
-            exit();
-        }
-
+        public function setharga($harga) {
+            if($harga <= 0) {
+                echo "harga tidak boleh 0";
+                exit();
+            }
         $this->harga = $harga;
         return $this;
     }
 
-    public function setStock($stock) {
-        if($stock <= 0){
-            echo "stock tidak boleh 0";
-            exit();
-        }
-
+        public function setstock($stock) {
+            if($stock <= 0) {
+                echo "harga tidak boleh 0";
+                exit();
+            }
         $this->stock = $stock;
         return $this;
     }
-
+    
     //getter
-    public function getKode(){
+    public function getkode(){
         return $this->kode;
     }
 
-    public function getNama(){
+    public function getnama(){
         return $this->nama;
     }
 
-    public function getHarga(){
+    public function getharga(){
         return $this->harga;
     }
 
-    public function getStock(){
+    public function getstock(){
         return $this->stock;
     }
 
+    //pajak
     public function pajak() {
-        return self::PAJAK * 100;
+         return self::PAJAK * 100;
     }
-    
-    public function total(){
+    public function total() {
         return $this->harga + ($this->harga * self::PAJAK);
     }
 }
+?>
